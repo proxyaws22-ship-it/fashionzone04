@@ -1,0 +1,19 @@
+{
+  "name": "fashionzone-04-ecommerce",
+  "version": "1.0.0",
+  "private": true,
+  "description": "FashionZone 04 – Mens Wear single-seller full-stack e-commerce platform (Storefront, Admin Panel, REST API, SQLite Database, Auth, Razorpay, Shiprocket).",
+  "scripts": {
+    "start": "python3 Backend/server.py",
+    "dev": "python3 Backend/server.py",
+    "seed": "python3 Database/seed.py",
+    "backup": "python3 Database/backup.py",
+    "test": "python3 -m unittest discover -s Tests -p \"test_*.py\" -v"
+  },
+  "engines": {
+    "node": ">=18.0.0",
+    "python": ">=3.10.0"
+  },
+  "author": "FashionZone 04",
+  "license": "UNLICENSED"
+}

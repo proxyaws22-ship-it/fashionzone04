@@ -1,0 +1,10 @@
+__pycache__/
+*.pyc
+*.pyo
+*.log
+.env
+Database/.runtime_secret
+Database/backups/
+*-wal
+*-shm
+.DS_Store

@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Admin Panel — FashionZone 04</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/admin/css/admin.css" />
+</head>
+<body>
+  <!-- LOGIN GATE -->
+  <div class="login-screen" id="loginScreen">
+    <div class="login-card">
+      <div class="brand-row">
+        <span class="bk brand-mark">FashionZone</span><span class="brand-04">04</span>
+      </div>
+      <h1>Admin Control Center</h1>
+      <p class="login-sub">Sign in with your authorized store owner account to manage products, inventory, orders, and settings.</p>
+
+      <form id="loginForm">
+        <label for="loginEmail">Admin Email</label>
+        <input id="loginEmail" type="email" required placeholder="admin@fashionzone04.in" autocomplete="username" />
+
+        <label for="loginPassword">Password</label>
+        <input id="loginPassword" type="password" required placeholder="••••••••" autocomplete="current-password" />
+
+        <div class="alert-err hidden" id="loginError"></div>
+        <button type="submit" class="btn-primary full-w" id="loginBtn">Sign In to Dashboard</button>
+      </form>
+
+      <div class="login-foot">
+        <a href="/">← Back to Customer Storefront</a>
+        <span>Single-Seller Admin · Protected Session</span>
+      </div>
+    </div>
+  </div>
+
+  <!-- AUTHENTICATED ADMIN SHELL -->
+  <div class="admin-shell hidden" id="adminShell">
+    <aside class="sidebar" id="sidebar">
+      <div class="side-brand">
+        <div>
+          <span class="bk brand-mark">FashionZone</span><span class="brand-04">04</span>
+          <small>STORE ADMIN</small>
+        </div>
+        <button class="side-close" id="sideCloseBtn" aria-label="Close sidebar">✕</button>
+      </div>
+
+      <nav class="side-nav" id="sideNav">
+        <div class="nav-group">OVERVIEW</div>
+        <button data-tab="dashboard" class="active"><span class="ico">◧</span> Dashboard</button>
+        <button data-tab="reports"><span class="ico">▤</span> Reports &amp; CSV</button>
+
+        <div class="nav-group">CATALOG</div>
+        <button data-tab="products"><span class="ico">◫</span> Products</button>
+        <button data-tab="categories"><span class="ico">◩</span> Categories</button>
+        <button data-tab="variants"><span class="ico">◈</span> Variants (Size/Color)</button>
+        <button data-tab="inventory"><span class="ico">▦</span> Inventory &amp; Stock</button>
+
+        <div class="nav-group">OPERATIONS</div>
+        <button data-tab="orders"><span class="ico">⬡</span> Orders</button>
+        <button data-tab="customers"><span class="ico">◉</span> Customers</button>
+        <button data-tab="coupons"><span class="ico">◷</span> Coupons</button>
+        <button data-tab="banners"><span class="ico">◰</span> Banners</button>
+
+        <div class="nav-group">SYSTEM</div>
+        <button data-tab="settings"><span class="ico">⚙</span> Settings &amp; Backup</button>
+      </nav>
+
+      <div class="side-foot">
+        <a href="/" target="_blank" rel="noopener" class="store-preview-link">View Live Store ↗</a>
+        <div class="admin-chip">
+          <strong id="adminName">Admin</strong>
+          <small id="adminEmail">admin@fashionzone04.in</small>
+        </div>
+        <button class="logout-btn" id="logoutBtn">Log Out</button>
+      </div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-left">
+          <button class="burger-btn" id="burgerBtn" aria-label="Open menu">☰</button>
+          <div>
+            <h2 id="pageTitle">Dashboard</h2>
+            <small id="pageSubtitle">FashionZone 04 – Real-time store overview</small>
+          </div>
+        </div>
+        <div class="topbar-right" id="topbarBadges"></div>
+      </header>
+
+      <div class="workspace" id="workspace"></div>
+    </main>
+  </div>
+
+  <!-- GENERIC MODAL -->
+  <div class="modal-bg hidden" id="adminModalBg">
+    <div class="modal-box" id="adminModalBox">
+      <div class="modal-head">
+        <h3 id="modalTitle">Modal</h3>
+        <button class="icon-x" id="modalCloseBtn">✕</button>
+      </div>
+      <div id="modalBody"></div>
+    </div>
+  </div>
+
+  <!-- CONFIRM MODAL (No browser confirm()) -->
+  <div class="modal-bg hidden" id="confirmModalBg">
+    <div class="modal-box sm">
+      <div class="modal-head">
+        <h3 id="confirmTitle">Confirm Action</h3>
+        <button class="icon-x" id="confirmCancelX">✕</button>
+      </div>
+      <p id="confirmText" style="color:var(--muted);margin-bottom:14px;font-size:14px;"></p>
+      <div id="confirmExtra" class="hidden" style="margin-bottom:18px;padding:10px 12px;background:var(--card-2);border:1px solid var(--line);border-radius:6px;font-size:13px;">
+        <label style="display:flex;align-items:center;gap:8px;cursor:pointer;">
+          <input type="checkbox" id="confirmCheckbox" />
+          <span id="confirmCheckboxLabel"></span>
+        </label>
+      </div>
+      <div style="display:flex;gap:10px;justify-content:flex-end;">
+        <button class="btn-secondary" id="confirmCancelBtn">Cancel</button>
+        <button class="btn-danger" id="confirmOkBtn">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-stack" id="toastStack"></div>
+
+  <script src="/admin/js/api.js"></script>
+  <script src="/admin/js/admin.js"></script>
+</body>
+</html>

@@ -1,0 +1,546 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>FashionZone 04 — Mens Wear | Hyderabad & Pan-India</title>
+  <meta name="description" content="FashionZone 04 – Mens Wear. Curated streetwear, oversized tees, linen shirts, cargos, baggy denim, outerwear and co-ord sets. Hyderguda, Hyderabad · Pan-India Delivery." />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700;800&family=Bodoni+Moda:ital,opsz,wght@1,6..96,600;1,6..96,800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/css/styles.css" />
+</head>
+<body>
+  <!-- Cinematic split-curtain intro (runs smoothly once on load) -->
+  <div class="curtain curtain-top" id="curtainTop" aria-hidden="true">
+    <div class="curtain-mark">
+      <svg viewBox="0 0 24 24"><path d="M12 0c.9 6.3 5.7 11.1 12 12-6.3.9-11.1 5.7-12 12-.9-6.3-5.7-11.1-12-12C6.3 11.1 11.1 6.3 12 0z"/></svg>
+    </div>
+  </div>
+  <div class="curtain curtain-bot" id="curtainBot" aria-hidden="true">
+    <div class="curtain-mark">
+      <svg viewBox="0 0 24 24"><path d="M12 0c.9 6.3 5.7 11.1 12 12-6.3.9-11.1 5.7-12 12-.9-6.3-5.7-11.1-12-12C6.3 11.1 11.1 6.3 12 0z"/></svg>
+    </div>
+  </div>
+
+  <!-- Announcement Strip -->
+  <div class="ticker" id="announcementBar">
+    <span id="announcementText">PAN-INDIA DELIVERY · FREE SHIPPING ON ORDERS ABOVE ₹1,499 · USE CODE FZ10 FOR 10% OFF</span>
+  </div>
+
+  <!-- Header -->
+  <header class="site-header" id="siteHeader">
+    <a href="#home" class="brand-logo" data-route="home">
+      <span class="bk">FashionZone</span><span class="accent-num">04</span>
+    </a>
+
+    <nav class="main-nav" aria-label="Primary navigation">
+      <a href="#home" data-route="home">Home</a>
+      <a href="#shop" data-route="shop">Shop</a>
+      <a href="#runway" data-route="runway">Lookbook</a>
+      <a href="#track" data-route="track">Track Order</a>
+      <a href="#about" data-route="about">Store</a>
+    </nav>
+
+    <div class="header-actions">
+      <button class="icon-btn" id="openSearchBtn" aria-label="Search products" title="Search">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7.5"/><path d="M16.5 16.5L21 21"/></svg>
+      </button>
+      <button class="icon-btn" id="openWishlistBtn" aria-label="Wishlist" title="Wishlist">
+        <svg viewBox="0 0 24 24"><path d="M12 20.5s-7.5-4.5-9.5-9C.9 7.8 3.2 4 7 4c2.1 0 3.7 1.1 5 2.9C13.3 5.1 14.9 4 17 4c3.8 0 6.1 3.8 4.5 7.5-2 4.5-9.5 9-9.5 9z"/></svg>
+        <span class="badge-count" id="wishlistCount">0</span>
+      </button>
+      <button class="icon-btn bag-btn" id="openCartBtn" aria-label="Shopping Bag" title="Bag">
+        <svg viewBox="0 0 24 24"><path d="M4 8h16l-1.4 13H5.4z"/><path d="M8.5 8V6a3.5 3.5 0 0 1 7 0v2"/></svg>
+        <span class="bag-label">BAG (<span id="cartCount">0</span>)</span>
+      </button>
+      <button class="icon-btn mobile-menu-btn" id="mobileMenuBtn" aria-label="Menu">
+        <svg viewBox="0 0 24 24"><path d="M3 7h18M3 12h18M3 17h18"/></svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- Mobile Nav Drawer -->
+  <div class="mobile-nav" id="mobileNav" aria-hidden="true">
+    <a href="#home" data-route="home">Home</a>
+    <a href="#shop" data-route="shop">Shop Collection</a>
+    <a href="#runway" data-route="runway">Lookbook Runway</a>
+    <a href="#track" data-route="track">Track Order</a>
+    <a href="#about" data-route="about">Visit Store</a>
+    <a href="/admin">Admin Panel ↗</a>
+  </div>
+
+  <!-- Global Search Overlay -->
+  <div class="search-overlay" id="searchOverlay" aria-hidden="true">
+    <div class="search-inner">
+      <div class="search-bar">
+        <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7.5"/><path d="M16.5 16.5L21 21"/></svg>
+        <input type="text" id="globalSearchInput" placeholder="Search oversized tees, cargos, linen shirts, denim..." autocomplete="off" />
+        <button class="icon-btn" id="closeSearchBtn" aria-label="Close search">✕</button>
+      </div>
+      <div class="search-results" id="searchResults"></div>
+    </div>
+  </div>
+
+  <!-- ==================== MAIN VIEWS ==================== -->
+  <main id="appMain">
+
+    <!-- 1. HOME + SHOP VIEW -->
+    <div id="viewHome" class="view active">
+
+      <!-- HERO SECTION -->
+      <section class="hero" id="homeSection">
+        <div class="hero-bg-grid" aria-hidden="true"></div>
+        <div class="hero-layout">
+          <div class="hero-left">
+            <div class="eyebrow">
+              <svg class="star-icon" viewBox="0 0 24 24"><path d="M12 0c.9 6.3 5.7 11.1 12 12-6.3.9-11.1 5.7-12 12-.9-6.3-5.7-11.1-12-12C6.3 11.1 11.1 6.3 12 0z"/></svg>
+              <span id="heroEyebrow">Drop 01 · Mens Wear</span>
+            </div>
+            <h1 class="hero-title">
+              <span class="bk hero-l1" id="heroTitleL1">Streetwear</span>
+              <span class="it hero-l2" id="heroTitleL2">Redefined<span class="accent-dot">.</span></span>
+            </h1>
+            <p class="hero-sub" id="heroSubtitle">
+              Curated menswear essentials crafted for Hyderabad &amp; delivered across India. Heavyweight fabrics, sharp fits, honest prices.
+            </p>
+            <div class="hero-ctas">
+              <button class="btn-cut btn-primary" data-scroll="shopSection">
+                <span>Shop Collection</span>
+                <svg viewBox="0 0 24 20"><path d="M1 10h20M13 2l8 8-8 8"/></svg>
+              </button>
+              <button class="btn-cut btn-outline" data-scroll="runwaySection">
+                <span>Explore Runway</span>
+                <svg viewBox="0 0 24 20"><path d="M1 10h20M13 2l8 8-8 8"/></svg>
+              </button>
+            </div>
+            <div class="hero-meta">
+              <div><strong>Pan-India</strong><span>Express Delivery</span></div>
+              <div><strong>COD &amp; UPI</strong><span>Checkout Ready</span></div>
+              <div><strong>S – XXL</strong><span>True Streetwear Fit</span></div>
+            </div>
+          </div>
+
+          <div class="hero-right">
+            <div class="hero-frame">
+              <img id="heroImage" src="/assets/images/hero_main.jpg" alt="FashionZone 04 Mens Wear Hero Collection" />
+              <div class="hero-floating-tag">
+                <span class="sq-dot"></span>
+                <div>
+                  <small>NOW LIVE · HYDERABAD</small>
+                  <strong>DROP 01 / 2026</strong>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- CATEGORY MARQUEE STRIP -->
+      <section class="cat-strip" aria-label="Shop by Category">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow sm"><span class="sq-dot"></span><span>Curated Edit</span></div>
+              <h2 class="sec-title bk">Shop Categories</h2>
+            </div>
+            <button class="text-link" data-scroll="shopSection">View All Products →</button>
+          </div>
+          <div class="category-grid" id="categoryGrid"></div>
+        </div>
+      </section>
+
+      <!-- INTERACTIVE RUNWAY / LOOKBOOK CAROUSEL -->
+      <section class="runway" id="runwaySection" aria-label="Runway Lookbook">
+        <div class="container">
+          <div class="runway-head">
+            <div>
+              <div class="eyebrow sm"><span class="sq-dot"></span><span>Styled Fits</span></div>
+              <h2 class="sec-title bk">The Runway</h2>
+            </div>
+            <div class="runway-controls">
+              <button class="circle-btn" id="runwayPrev" aria-label="Previous look">←</button>
+              <div class="runway-pages" id="runwayPages">
+                <button class="r-pg on" data-look="0">1</button>
+                <button class="r-pg" data-look="1">2</button>
+                <button class="r-pg" data-look="2">3</button>
+              </div>
+              <button class="circle-btn" id="runwayNext" aria-label="Next look">→</button>
+            </div>
+          </div>
+
+          <div class="runway-stage">
+            <div class="runway-models" id="runwayModels">
+              <div class="r-model" data-idx="0"><img src="/assets/images/look_1.jpg" alt="Look 1: Archive Heavy Zip Hoodie and Cargo" /></div>
+              <div class="r-model" data-idx="1"><img src="/assets/images/look_2.jpg" alt="Look 2: Heavyweight Boxy Tee and Baggy Denim" /></div>
+              <div class="r-model" data-idx="2"><img src="/assets/images/look_3.jpg" alt="Look 3: Stealth Matte Bomber Jacket" /></div>
+            </div>
+
+            <div class="runway-panel">
+              <div class="eyebrow sm"><span class="sq-dot"></span><span id="lkEyebrow">Look 1 / Drop 01</span></div>
+              <h3 class="runway-name bk" id="lkName">Archive Hoodie Edit</h3>
+              <p class="runway-meta" id="lkMeta">Model: 182 cm · 72 kg · Wears Size L</p>
+              <div class="runway-items" id="lkItems"></div>
+              <button class="btn-cut btn-primary full-w" id="lkShopBtn">
+                <span>View &amp; Select Size</span>
+                <svg viewBox="0 0 24 20"><path d="M1 10h20M13 2l8 8-8 8"/></svg>
+              </button>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- MAIN SHOP & FILTERS GRID -->
+      <section class="shop-section" id="shopSection" aria-label="Shop All Products">
+        <div class="container">
+          <div class="section-head">
+            <div>
+              <div class="eyebrow sm"><span class="sq-dot"></span><span>Live Inventory</span></div>
+              <h2 class="sec-title bk">All Drops</h2>
+            </div>
+            <div class="shop-count" id="shopCountLabel">Loading collection...</div>
+          </div>
+
+          <!-- Filter & Search Bar (Zenith Dark Luxury inspiration) -->
+          <div class="shop-toolbar">
+            <div class="category-tabs" id="shopCategoryTabs">
+              <button class="cat-tab active" data-cat="all">All</button>
+            </div>
+            <div class="shop-controls">
+              <div class="mini-search">
+                <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7.5"/><path d="M16.5 16.5L21 21"/></svg>
+                <input type="text" id="shopSearchInput" placeholder="Filter by name..." />
+              </div>
+              <select id="shopSizeSelect" aria-label="Filter by size">
+                <option value="">All Sizes</option>
+                <option value="S">Size S</option>
+                <option value="M">Size M</option>
+                <option value="L">Size L</option>
+                <option value="XL">Size XL</option>
+                <option value="XXL">Size XXL</option>
+              </select>
+              <select id="shopSortSelect" aria-label="Sort products">
+                <option value="featured">Sort: Featured</option>
+                <option value="newest">Newest Drops</option>
+                <option value="price_asc">Price: Low to High</option>
+                <option value="price_desc">Price: High to Low</option>
+                <option value="rating">Top Rated</option>
+              </select>
+            </div>
+          </div>
+
+          <!-- Active Offers Strip -->
+          <div class="offers-strip" id="offersStrip"></div>
+
+          <!-- Product Grid -->
+          <div class="product-grid" id="productGrid"></div>
+          <div class="empty-state hidden" id="shopEmpty">
+            <h3>No products match your filters</h3>
+            <p>Try clearing the search query or selecting another category.</p>
+            <button class="btn-cut btn-outline" id="resetFiltersBtn">Reset Filters</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- CAMPAIGN EDITORIAL SECTION -->
+      <section class="campaign-section" id="campaignSection">
+        <div class="container campaign-layout">
+          <div class="campaign-poster">
+            <img id="campaignImage" src="/assets/images/campaign_look.jpg" alt="FashionZone 04 After Dark Campaign" />
+            <div class="campaign-wm bk">FashionZone 04</div>
+          </div>
+          <div class="campaign-copy">
+            <div class="eyebrow sm"><span class="sq-dot"></span><span id="campaignEyebrow">Campaign 02 · Hyderabad</span></div>
+            <h2 class="campaign-title">
+              <span class="bk">Built for</span>
+              <span class="it">After Dark.</span>
+            </h2>
+            <p id="campaignSubtitle">
+              From Hyderguda streets to nationwide doorsteps — heavyweight cotton, sharp drape, and versatile monochrome tailoring curated by FashionZone 04.
+            </p>
+            <div class="campaign-perks">
+              <div class="perk-box"><strong>100% Genuine</strong><span>Single-seller curated store</span></div>
+              <div class="perk-box"><strong>7-Day Exchange</strong><span>Easy size swaps available</span></div>
+            </div>
+            <button class="btn-cut btn-light" data-scroll="shopSection">
+              <span>Shop Campaign</span>
+              <svg viewBox="0 0 24 20"><path d="M1 10h20M13 2l8 8-8 8"/></svg>
+            </button>
+          </div>
+        </div>
+      </section>
+
+      <!-- STORE INFO / VISIT US -->
+      <section class="store-section" id="aboutSection">
+        <div class="container store-grid">
+          <div class="store-card">
+            <div class="eyebrow sm"><span class="sq-dot"></span><span>Visit Our Flagship</span></div>
+            <h2 class="bk">Hyderguda, Hyderabad</h2>
+            <p class="store-addr" id="storeAddressText">Hyderguda Pillar No. 143, Near Vignan College, Pochamma Temple, Hyderabad, Telangana</p>
+            <div class="store-details">
+              <div><small>Phone / WhatsApp</small><strong id="storePhoneText">93476 25946</strong></div>
+              <div><small>Delivery Coverage</small><strong>All Over India</strong></div>
+              <div><small>Instagram</small><a id="storeInstaLink" href="https://www.instagram.com/fashion._.zone_04/" target="_blank" rel="noopener">@fashion._.zone_04 ↗</a></div>
+              <div><small>Business Model</small><strong>Direct Single-Seller Store</strong></div>
+            </div>
+          </div>
+          <div class="store-card accent-card">
+            <div class="eyebrow sm"><span class="sq-dot"></span><span>Quick Actions</span></div>
+            <h3 class="bk">Need Help With Sizing?</h3>
+            <p>Call or message us directly for fit guidance, bulk college orders, or same-day Hyderabad pickup details.</p>
+            <div class="quick-links">
+              <a class="btn-cut btn-light" id="callStoreBtn" href="tel:+919347625946"><span>Call 93476 25946</span></a>
+              <a class="btn-cut btn-outline-light" id="waStoreBtn" href="https://wa.me/919347625946" target="_blank" rel="noopener"><span>WhatsApp Store ↗</span></a>
+            </div>
+          </div>
+        </div>
+      </section>
+    </div>
+
+    <!-- 2. FLIPKART-STYLE PRODUCT DETAILS VIEW -->
+    <div id="viewPdp" class="view">
+      <div class="container pdp-container">
+        <button class="back-btn" id="pdpBackBtn">← Back to Collection</button>
+        <div id="pdpContent"></div>
+        <div class="related-block">
+          <h3 class="bk related-title">You May Also Like</h3>
+          <div class="product-grid" id="relatedGrid"></div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3. CHECKOUT VIEW -->
+    <div id="viewCheckout" class="view">
+      <div class="container checkout-container">
+        <button class="back-btn" id="checkoutBackBtn">← Back to Shopping</button>
+        <div class="checkout-layout" id="checkoutLayout">
+          <div class="checkout-form-panel">
+            <div class="eyebrow sm"><span class="sq-dot"></span><span>Secure Checkout</span></div>
+            <h2 class="bk checkout-title">Delivery &amp; Payment</h2>
+
+            <form id="checkoutForm" novalidate>
+              <div class="form-grid">
+                <div class="field span-2">
+                  <label for="coName">Full Name *</label>
+                  <input id="coName" name="customer_name" type="text" required placeholder="e.g. Sai Kiran Reddy" />
+                </div>
+                <div class="field">
+                  <label for="coPhone">Mobile Number (10-digit India) *</label>
+                  <input id="coPhone" name="customer_phone" type="tel" required maxlength="10" placeholder="9876543210" />
+                </div>
+                <div class="field">
+                  <label for="coEmail">Email (Optional)</label>
+                  <input id="coEmail" name="customer_email" type="email" placeholder="you@example.com" />
+                </div>
+                <div class="field span-2">
+                  <label for="coAddress">House No., Street, Area *</label>
+                  <textarea id="coAddress" name="shipping_address" rows="2" required placeholder="Flat / Plot no., Building, Colony"></textarea>
+                </div>
+                <div class="field">
+                  <label for="coLandmark">Landmark</label>
+                  <input id="coLandmark" name="landmark" type="text" placeholder="Near temple / college" />
+                </div>
+                <div class="field">
+                  <label for="coPincode">PIN Code *</label>
+                  <input id="coPincode" name="pincode" type="text" required maxlength="6" placeholder="500029" />
+                </div>
+                <div class="field">
+                  <label for="coCity">City *</label>
+                  <input id="coCity" name="city" type="text" required placeholder="Hyderabad" />
+                </div>
+                <div class="field">
+                  <label for="coState">State *</label>
+                  <select id="coState" name="state" required>
+                    <option value="">Select State</option>
+                    <option value="Telangana" selected>Telangana</option>
+                    <option value="Andhra Pradesh">Andhra Pradesh</option>
+                    <option value="Karnataka">Karnataka</option>
+                    <option value="Tamil Nadu">Tamil Nadu</option>
+                    <option value="Maharashtra">Maharashtra</option>
+                    <option value="Kerala">Kerala</option>
+                    <option value="Delhi">Delhi</option>
+                    <option value="Gujarat">Gujarat</option>
+                    <option value="West Bengal">West Bengal</option>
+                    <option value="Rajasthan">Rajasthan</option>
+                    <option value="Uttar Pradesh">Uttar Pradesh</option>
+                    <option value="Madhya Pradesh">Madhya Pradesh</option>
+                    <option value="Odisha">Odisha</option>
+                    <option value="Punjab">Punjab</option>
+                    <option value="Haryana">Haryana</option>
+                    <option value="Other">Other Indian State / UT</option>
+                  </select>
+                </div>
+                <div class="field span-2">
+                  <label for="coNotes">Delivery Note (Optional)</label>
+                  <input id="coNotes" name="notes" type="text" placeholder="Call before delivery, evening slot, etc." />
+                </div>
+              </div>
+
+              <!-- Payment Method -->
+              <div class="payment-section">
+                <h3 class="pay-heading">Select Payment Method</h3>
+                <label class="pay-option selected" id="payOptCod">
+                  <input type="radio" name="payment_method" value="cod" checked />
+                  <div>
+                    <strong>Cash on Delivery (COD)</strong>
+                    <small>Pay cash or UPI when your order arrives at your doorstep.</small>
+                  </div>
+                  <span class="status-pill live">ACTIVE</span>
+                </label>
+                <label class="pay-option" id="payOptRazorpay">
+                  <input type="radio" name="payment_method" value="razorpay" id="radioRazorpay" />
+                  <div>
+                    <strong>Razorpay — UPI / Cards / Netbanking</strong>
+                    <small id="razorpayHelpText">Checking live gateway status...</small>
+                  </div>
+                  <span class="status-pill warn" id="razorpayBadge">CHECK</span>
+                </label>
+              </div>
+
+              <div class="form-error hidden" id="checkoutError"></div>
+
+              <button type="submit" class="btn-cut btn-primary full-w checkout-submit" id="placeOrderBtn">
+                <span>Place Order Now</span>
+                <svg viewBox="0 0 24 20"><path d="M1 10h20M13 2l8 8-8 8"/></svg>
+              </button>
+            </form>
+          </div>
+
+          <aside class="checkout-summary-panel">
+            <h3>Order Summary</h3>
+            <div class="co-items" id="coItems"></div>
+
+            <div class="coupon-box">
+              <input type="text" id="coCouponInput" placeholder="Enter coupon (e.g. FZ10)" />
+              <button type="button" id="applyCouponBtn">Apply</button>
+            </div>
+            <div class="coupon-msg" id="couponMsg"></div>
+
+            <div class="co-totals">
+              <div><span>Subtotal</span><strong id="coSubtotal">₹0</strong></div>
+              <div class="disc-row hidden" id="coDiscRow"><span>Discount</span><strong id="coDiscount">-₹0</strong></div>
+              <div><span>Shipping</span><strong id="coShipping">₹0</strong></div>
+              <div class="grand-total"><span>Total Payable</span><strong id="coTotal">₹0</strong></div>
+            </div>
+          </aside>
+        </div>
+
+        <!-- Order Confirmation State -->
+        <div class="order-confirm hidden" id="orderConfirmBox"></div>
+      </div>
+    </div>
+
+    <!-- 4. TRACK ORDER VIEW -->
+    <div id="viewTrack" class="view">
+      <div class="container track-container">
+        <div class="eyebrow sm"><span class="sq-dot"></span><span>Pan-India Order Tracking</span></div>
+        <h2 class="bk sec-title">Track Your Order</h2>
+        <p class="track-sub">Enter your FashionZone 04 order number (e.g. <code>FZ04-...</code>) or search all orders using your 10-digit mobile number.</p>
+
+        <div class="track-forms">
+          <form class="track-card" id="trackByOrderForm">
+            <h3>By Order Number</h3>
+            <input type="text" id="trackOrderInput" placeholder="FZ04-20261226-ABCD" required />
+            <input type="tel" id="trackOrderPhoneInput" placeholder="Mobile number (for full address)" maxlength="10" />
+            <button type="submit" class="btn-cut btn-primary full-w"><span>Track Order</span></button>
+          </form>
+          <form class="track-card" id="trackByPhoneForm">
+            <h3>My Order History</h3>
+            <input type="tel" id="historyPhoneInput" placeholder="Enter 10-digit mobile number" maxlength="10" required />
+            <button type="submit" class="btn-cut btn-outline full-w"><span>Find My Orders</span></button>
+          </form>
+        </div>
+
+        <div id="trackResultArea"></div>
+      </div>
+    </div>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-grid">
+      <div>
+        <div class="brand-logo footer-logo"><span class="bk">FashionZone</span><span class="accent-num">04</span></div>
+        <p class="footer-desc">Single-seller menswear destination built for sharp silhouettes, heavyweight fabrics, and Pan-India delivery.</p>
+      </div>
+      <div>
+        <h4>Shop</h4>
+        <a href="#shop" data-route="shop">All Products</a>
+        <a href="#runway" data-route="runway">Lookbook Runway</a>
+        <a href="#track" data-route="track">Track Order</a>
+        <a href="/admin">Admin Portal</a>
+      </div>
+      <div>
+        <h4>Store Contact</h4>
+        <p id="footerAddress">Hyderguda Pillar No. 143, Near Vignan College, Pochamma Temple, Hyderabad</p>
+        <p>Phone: <a id="footerPhone" href="tel:+919347625946">93476 25946</a></p>
+        <p><a id="footerInsta" href="https://www.instagram.com/fashion._.zone_04/" target="_blank" rel="noopener">Instagram: @fashion._.zone_04</a></p>
+      </div>
+    </div>
+    <div class="container footer-bottom">
+      <span>© 2026 FashionZone 04 – Mens Wear. All rights reserved.</span>
+      <span>Payments: COD Active · Razorpay Ready</span>
+    </div>
+  </footer>
+
+  <!-- CART DRAWER -->
+  <div class="drawer-backdrop hidden" id="drawerBackdrop"></div>
+  <aside class="drawer" id="cartDrawer" role="dialog" aria-modal="true" aria-label="Shopping Bag" aria-hidden="true">
+    <div class="drawer-head">
+      <div>
+        <h3 class="bk">Your Bag</h3>
+        <small id="cartFreeShipMsg">Free shipping above ₹1,499</small>
+      </div>
+      <button class="icon-btn" id="closeCartBtn" aria-label="Close bag">✕</button>
+    </div>
+    <div class="free-ship-bar"><i id="freeShipFill"></i></div>
+    <div class="drawer-body" id="cartDrawerItems"></div>
+    <div class="drawer-foot">
+      <div class="drawer-total">
+        <span>Subtotal</span>
+        <strong id="drawerSubtotal">₹0</strong>
+      </div>
+      <button class="btn-cut btn-primary full-w" id="goCheckoutBtn">
+        <span>Proceed to Checkout</span>
+        <svg viewBox="0 0 24 20"><path d="M1 10h20M13 2l8 8-8 8"/></svg>
+      </button>
+    </div>
+  </aside>
+
+  <!-- WISHLIST DRAWER -->
+  <aside class="drawer" id="wishlistDrawer" role="dialog" aria-modal="true" aria-label="Saved Wishlist" aria-hidden="true">
+    <div class="drawer-head">
+      <h3 class="bk">Saved Wishlist</h3>
+      <button class="icon-btn" id="closeWishlistBtn" aria-label="Close wishlist">✕</button>
+    </div>
+    <div class="drawer-body" id="wishlistDrawerItems"></div>
+  </aside>
+
+  <!-- SIZE GUIDE MODAL -->
+  <div class="modal-backdrop hidden" id="sizeGuideModal">
+    <div class="modal-card">
+      <div class="modal-head">
+        <h3 class="bk">Menswear Size Guide (Inches)</h3>
+        <button class="icon-btn" id="closeSizeGuideBtn">✕</button>
+      </div>
+      <table class="size-table">
+        <thead><tr><th>Size</th><th>Chest</th><th>Length</th><th>Shoulder</th><th>Waist</th></tr></thead>
+        <tbody>
+          <tr><td>S</td><td>40"</td><td>27"</td><td>19"</td><td>28–30"</td></tr>
+          <tr><td>M</td><td>42"</td><td>28"</td><td>20"</td><td>31–32"</td></tr>
+          <tr><td>L</td><td>44"</td><td>29"</td><td>21"</td><td>33–34"</td></tr>
+          <tr><td>XL</td><td>46"</td><td>30"</td><td>22"</td><td>35–36"</td></tr>
+          <tr><td>XXL</td><td>48"</td><td>31"</td><td>23"</td><td>37–38"</td></tr>
+        </tbody>
+      </table>
+      <p class="size-tip">Tip: Our oversized tees and hoodies run slightly boxy. Stick to your true size for the intended drop-shoulder fit, or size down once for a regular fit.</p>
+    </div>
+  </div>
+
+  <!-- TOAST CONTAINER -->
+  <div class="toast-stack" id="toastStack"></div>
+
+  <script src="/js/api.js"></script>
+  <script src="/js/app.js"></script>
+</body>
+</html>
